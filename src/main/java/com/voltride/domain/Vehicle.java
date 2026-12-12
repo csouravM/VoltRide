@@ -81,9 +81,9 @@ public abstract class Vehicle {
 
 
     private static void validateRentalPrice(BigDecimal rentalPricePerHour) {
-        if (rentalPricePerHour == null || rentalPricePerHour.signum() < 0) {
+        if (rentalPricePerHour == null || rentalPricePerHour.signum() <= 0) {
             throw new IllegalArgumentException(
-                    "Rental price must be zero or greater");
+                    "Rental price must be greater than zero");
         }
     }
 
@@ -94,16 +94,18 @@ public abstract class Vehicle {
         }
     }
 
-    @Override
-    public String toString() {
-        return "Vehicle{" +
-                "vehicleId='" + vehicleId + '\'' +
+    protected final String describeVehicleFields() {
+        return "vehicleId='" + vehicleId + '\'' +
                 ", brand='" + brand + '\'' +
                 ", model='" + model + '\'' +
                 ", rentalPricePerHour=" + rentalPricePerHour +
                 ", batteryPercentage=" + batteryPercentage +
                 ", location='" + location + '\'' +
-                ", status=" + status +
-                '}';
+                ", status=" + status;
+    }
+
+    @Override
+    public String toString() {
+        return "Vehicle{" + describeVehicleFields() + '}';
     }
 }
