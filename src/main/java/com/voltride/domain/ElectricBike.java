@@ -2,7 +2,7 @@ package com.voltride.domain;
 
 import java.math.BigDecimal;
 
-public class ElectricBike extends Vehicle{
+public class ElectricBike extends Vehicle {
 
     private final int numberOfGears;
     private final boolean pedalAssist;
@@ -33,6 +33,7 @@ public class ElectricBike extends Vehicle{
     public void setHelmetIncluded(boolean helmetIncluded) {
         this.helmetIncluded = helmetIncluded;
     }
+
     private static void validateNumberOfGears(int numberOfGears) {
         if (numberOfGears < 1) {
             throw new IllegalArgumentException(
@@ -43,7 +44,7 @@ public class ElectricBike extends Vehicle{
     @Override
     public String toString() {
         return "ElectricBike{" +
-                super.describeVehicleFields()+
+                super.describeVehicleFields() +
                 ", numberOfGears=" + numberOfGears +
                 ", pedalAssist=" + pedalAssist +
                 ", helmetIncluded=" + helmetIncluded +
