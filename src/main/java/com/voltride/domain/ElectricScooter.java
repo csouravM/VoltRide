@@ -2,7 +2,7 @@ package com.voltride.domain;
 
 import java.math.BigDecimal;
 
-public class ElectricScooter extends Vehicle{
+public class ElectricScooter extends Vehicle {
 
     private final int storageCapacityLitres;
     private final int maxSpeedKmph;
@@ -53,7 +53,7 @@ public class ElectricScooter extends Vehicle{
     @Override
     public String toString() {
         return "ElectricScooter{" +
-                super.describeVehicleFields()+
+                super.describeVehicleFields() +
                 ", storageCapacityLitres=" + storageCapacityLitres +
                 ", maxSpeedKmph=" + maxSpeedKmph +
                 ", helmetIncluded=" + helmetIncluded +

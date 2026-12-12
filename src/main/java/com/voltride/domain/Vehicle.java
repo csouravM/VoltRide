@@ -7,14 +7,14 @@ public abstract class Vehicle {
     private final String brand;
     private final String model;
     private BigDecimal rentalPricePerHour;
-    private int	batteryPercentage;
+    private int batteryPercentage;
     private String location;
     private VehicleStatus status;
 
 
     public Vehicle(String vehicleId, String brand, String model, BigDecimal rentalPricePerHour, int batteryPercentage, String location) {
 
-        if(vehicleId==null || vehicleId.isBlank()){
+        if (vehicleId == null || vehicleId.isBlank()) {
             throw new IllegalArgumentException("Vehicle ID must not be blank");
         }
 
