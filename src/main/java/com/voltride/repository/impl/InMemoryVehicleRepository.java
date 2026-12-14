@@ -1,7 +1,8 @@
 package com.voltride.repository.impl;
 
+import com.voltride.common.SortDirection;
+import com.voltride.common.VehicleStatus;
 import com.voltride.domain.Vehicle;
-import com.voltride.domain.VehicleStatus;
 import com.voltride.exception.DuplicateVehicleIdException;
 import com.voltride.repository.VehicleRepository;
 
@@ -78,6 +79,40 @@ public class InMemoryVehicleRepository implements VehicleRepository {
         }
 
         vehicle.setLocation(location.strip());
+    }
+
+    @Override
+    public List<Vehicle> findVehiclesSortedByRate(SortDirection direction) {
+        return findAll().stream().sorted(getRentalPriceComparator(direction)).toList();
+    }
+
+    @Override
+    public List<Vehicle> findVehiclesByStatusSortedByRate(VehicleStatus status, SortDirection direction) {
+        return findVehiclesByStatus(status).stream().sorted(getRentalPriceComparator(direction)).toList();
+    }
+
+    @Override
+    public List<Vehicle> findVehiclesByLocationAndStatusSortedByRate(String location, VehicleStatus status, SortDirection direction) {
+        return findVehiclesByLocation(location)
+                .stream().
+                filter(vehicle -> vehicle.getStatus() == status)
+                .sorted(getRentalPriceComparator(direction))
+                .toList();
+    }
+
+    private Comparator<Vehicle> getRentalPriceComparator(SortDirection direction) {
+        if (direction == null) {
+            throw new IllegalArgumentException("Sort direction must not be null");
+        }
+
+        Comparator<Vehicle> byPrice = Comparator.comparing(Vehicle::getRentalPricePerHour);
+
+        Comparator<Vehicle> byDirectedPrice = switch (direction) {
+            case ASC -> byPrice;
+            case DESC -> byPrice.reversed();
+        };
+
+        return byDirectedPrice.thenComparing(Vehicle::getVehicleId);
     }
 
     private Vehicle requireVehicle(String vehicleId) {

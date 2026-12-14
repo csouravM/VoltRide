@@ -1,8 +1,9 @@
 package com.voltride.repository;
 
 
+import com.voltride.common.SortDirection;
 import com.voltride.domain.Vehicle;
-import com.voltride.domain.VehicleStatus;
+import com.voltride.common.VehicleStatus;
 
 import java.util.List;
 import java.util.Optional;
@@ -47,5 +48,11 @@ public interface VehicleRepository {
     List<Vehicle> findVehiclesByLocation(String location);
 
     void updateLocation(String vehicleId, String location);
+
+    List<Vehicle> findVehiclesSortedByRate(SortDirection direction);
+
+    List<Vehicle> findVehiclesByStatusSortedByRate(VehicleStatus status, SortDirection direction);
+
+    List<Vehicle> findVehiclesByLocationAndStatusSortedByRate(String location, VehicleStatus status, SortDirection direction);
 
 }

@@ -1,7 +1,8 @@
 package com.voltride.service;
 
+import com.voltride.common.SortDirection;
 import com.voltride.domain.Vehicle;
-import com.voltride.domain.VehicleStatus;
+import com.voltride.common.VehicleStatus;
 import com.voltride.repository.VehicleRepository;
 
 import java.util.List;
@@ -53,6 +54,19 @@ public class VehicleService {
 
     public List<Vehicle> findAvailableVehiclesByLocation(String location) {
         return findVehiclesByLocation(location).stream().filter(v -> v.getStatus().equals(VehicleStatus.AVAILABLE)).toList();
+    }
+
+    List<Vehicle> getVehiclesSortedByRate(SortDirection direction){
+        return List.copyOf(vehicleRepository.findVehiclesSortedByRate(direction));
+    }
+
+    List<Vehicle> findAvailableVehiclesSortedByRate(SortDirection direction){
+        return List.copyOf(vehicleRepository.findVehiclesByStatusSortedByRate(VehicleStatus.AVAILABLE, direction));
+    }
+
+    List<Vehicle> findAvailableVehiclesByLocationSortedByRate(String location, SortDirection direction){
+        String validatedLocation = validateVehicleLocation(location);
+        return List.copyOf(vehicleRepository.findVehiclesByLocationAndStatusSortedByRate(validatedLocation, VehicleStatus.AVAILABLE, direction));
     }
 
     private static void validateVehicleStatus(VehicleStatus status) {

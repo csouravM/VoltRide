@@ -1,5 +1,7 @@
 package com.voltride.domain;
 
+import com.voltride.common.VehicleStatus;
+
 import java.math.BigDecimal;
 
 public abstract class Vehicle {
