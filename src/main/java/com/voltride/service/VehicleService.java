@@ -56,15 +56,15 @@ public class VehicleService {
         return findVehiclesByLocation(location).stream().filter(v -> v.getStatus().equals(VehicleStatus.AVAILABLE)).toList();
     }
 
-    List<Vehicle> getVehiclesSortedByRate(SortDirection direction){
+    public List<Vehicle> getVehiclesSortedByRate(SortDirection direction){
         return List.copyOf(vehicleRepository.findVehiclesSortedByRate(direction));
     }
 
-    List<Vehicle> findAvailableVehiclesSortedByRate(SortDirection direction){
+    public List<Vehicle> findAvailableVehiclesSortedByRate(SortDirection direction){
         return List.copyOf(vehicleRepository.findVehiclesByStatusSortedByRate(VehicleStatus.AVAILABLE, direction));
     }
 
-    List<Vehicle> findAvailableVehiclesByLocationSortedByRate(String location, SortDirection direction){
+    public List<Vehicle> findAvailableVehiclesByLocationSortedByRate(String location, SortDirection direction){
         String validatedLocation = validateVehicleLocation(location);
         return List.copyOf(vehicleRepository.findVehiclesByLocationAndStatusSortedByRate(validatedLocation, VehicleStatus.AVAILABLE, direction));
     }
