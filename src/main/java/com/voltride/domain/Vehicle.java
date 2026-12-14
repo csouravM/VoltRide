@@ -121,7 +121,8 @@ public abstract class Vehicle {
                 ", rentalPricePerHour=" + rentalPricePerHour +
                 ", batteryPercentage=" + batteryPercentage +
                 ", location='" + location + '\'' +
-                ", status=" + status;
+                ", status=" + status+
+                ", geoLocation=" + geoLocation;
     }
 
     @Override
