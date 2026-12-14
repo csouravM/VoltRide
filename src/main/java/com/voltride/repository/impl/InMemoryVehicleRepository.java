@@ -1,13 +1,11 @@
 package com.voltride.repository.impl;
 
 import com.voltride.domain.Vehicle;
+import com.voltride.domain.VehicleStatus;
 import com.voltride.exception.DuplicateVehicleIdException;
 import com.voltride.repository.VehicleRepository;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 public class InMemoryVehicleRepository implements VehicleRepository {
 
@@ -45,6 +43,47 @@ public class InMemoryVehicleRepository implements VehicleRepository {
     @Override
     public int count() {
         return vehicleStore.size();
+    }
+
+    @Override
+    public List<Vehicle> findVehiclesByStatus(VehicleStatus status) {
+        if (status == null) {
+            throw new IllegalArgumentException("Vehicle status must not be null");
+        }
+        return vehicleStore.values().stream().filter(v -> v.getStatus().equals(status)).toList();
+    }
+
+    @Override
+    public void updateStatus(String vehicleId, VehicleStatus status) {
+        requireVehicle(vehicleId).setStatus(status);
+    }
+
+    @Override
+    public List<Vehicle> findVehiclesByLocation(String location) {
+        return vehicleStore.values().stream()
+                .filter(vehicle -> {
+                    String storedLocation = vehicle.getLocation();
+                    return storedLocation != null
+                            && storedLocation.equalsIgnoreCase(location);
+                })
+                .toList();
+    }
+
+    @Override
+    public void updateLocation(String vehicleId, String location) {
+        Vehicle vehicle = requireVehicle(vehicleId);
+
+        if (location == null || location.isBlank()) {
+            throw new IllegalArgumentException("Vehicle location must not be null or blank");
+        }
+
+        vehicle.setLocation(location.strip());
+    }
+
+    private Vehicle requireVehicle(String vehicleId) {
+        return findById(vehicleId)
+                .orElseThrow(() -> new NoSuchElementException(
+                        "Vehicle not found: " + vehicleId));
     }
 
     private static void validateVehicleId(String vehicleId) {

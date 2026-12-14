@@ -1,6 +1,7 @@
 package com.voltride.service;
 
 import com.voltride.domain.Vehicle;
+import com.voltride.domain.VehicleStatus;
 import com.voltride.repository.VehicleRepository;
 
 import java.util.List;
@@ -34,6 +35,37 @@ public class VehicleService {
 
     public int getVehicleCount() {
         return vehicleRepository.count();
+    }
+
+    public List<Vehicle> findAvailableVehicles() {
+        return List.copyOf(vehicleRepository.findVehiclesByStatus(VehicleStatus.AVAILABLE));
+    }
+
+    public List<Vehicle> findVehiclesByLocation(String location) {
+        String validatedLocation = validateVehicleLocation(location);
+        return List.copyOf(vehicleRepository.findVehiclesByLocation(validatedLocation));
+    }
+
+    public List<Vehicle> findVehiclesByStatus(VehicleStatus status) {
+        validateVehicleStatus(status);
+        return List.copyOf(vehicleRepository.findVehiclesByStatus(status));
+    }
+
+    public List<Vehicle> findAvailableVehiclesByLocation(String location) {
+        return findVehiclesByLocation(location).stream().filter(v -> v.getStatus().equals(VehicleStatus.AVAILABLE)).toList();
+    }
+
+    private static void validateVehicleStatus(VehicleStatus status) {
+        if (status == null) {
+            throw new IllegalArgumentException("Vehicle Status must not be null");
+        }
+    }
+
+    private static String validateVehicleLocation(String location) {
+        if (location == null || location.isBlank()) {
+            throw new IllegalArgumentException("Vehicle location must not be null or blank");
+        }
+        return location.strip();
     }
 
 

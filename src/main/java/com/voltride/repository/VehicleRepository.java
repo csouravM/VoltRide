@@ -2,6 +2,7 @@ package com.voltride.repository;
 
 
 import com.voltride.domain.Vehicle;
+import com.voltride.domain.VehicleStatus;
 
 import java.util.List;
 import java.util.Optional;
@@ -38,5 +39,13 @@ public interface VehicleRepository {
      * Return the total number of vehicles
      */
     int count();
+
+    List<Vehicle> findVehiclesByStatus(VehicleStatus status);
+
+    void updateStatus(String vehicleId, VehicleStatus status);
+
+    List<Vehicle> findVehiclesByLocation(String location);
+
+    void updateLocation(String vehicleId, String location);
 
 }
