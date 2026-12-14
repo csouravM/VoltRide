@@ -3,6 +3,9 @@ package com.voltride;
 import com.voltride.domain.ElectricBike;
 import com.voltride.domain.ElectricScooter;
 import com.voltride.domain.Vehicle;
+import com.voltride.repository.VehicleRepository;
+import com.voltride.repository.impl.InMemoryVehicleRepository;
+import com.voltride.service.VehicleService;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -40,6 +43,20 @@ public class VoltRideApplication {
         vehicles.add(scooter2);
         vehicles.add(bike);
 
-        System.out.println("Total registered vehicles: " + vehicles.size());
+        VehicleRepository repo = new InMemoryVehicleRepository();
+
+        VehicleService service = new VehicleService(repo);
+
+        for (Vehicle vehicle : vehicles) {
+
+            service.registerVehicle(vehicle);
+            System.out.println("All registered vehicles:-> " + service.getAllVehicles());
+            System.out.println("Finding vehicle with id-" + vehicle.getVehicleId() + " ->" + service.getVehicleById(vehicle.getVehicleId()));
+            System.out.println("Check if a vehicle exists or not with id-" +
+                    vehicle.getVehicleId() + " ->"
+                    + service.isVehicleRegistered(vehicle.getVehicleId()));
+        }
+
+        System.out.println("Total registered vehicles: " + service.getVehicleCount());
     }
 }
