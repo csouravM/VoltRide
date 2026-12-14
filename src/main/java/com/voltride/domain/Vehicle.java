@@ -1,5 +1,7 @@
 package com.voltride.domain;
 
+import com.voltride.common.VehicleStatus;
+
 import java.math.BigDecimal;
 
 public abstract class Vehicle {
@@ -7,19 +9,21 @@ public abstract class Vehicle {
     private final String brand;
     private final String model;
     private BigDecimal rentalPricePerHour;
-    private int	batteryPercentage;
+    private int batteryPercentage;
     private String location;
     private VehicleStatus status;
+    private GeoLocation geoLocation;
 
 
-    public Vehicle(String vehicleId, String brand, String model, BigDecimal rentalPricePerHour, int batteryPercentage, String location) {
+    public Vehicle(String vehicleId, String brand, String model, BigDecimal rentalPricePerHour, int batteryPercentage, String location, GeoLocation geoLocation) {
 
-        if(vehicleId==null || vehicleId.isBlank()){
+        if (vehicleId == null || vehicleId.isBlank()) {
             throw new IllegalArgumentException("Vehicle ID must not be blank");
         }
 
         validateRentalPrice(rentalPricePerHour);
         validateBatteryPercentage(batteryPercentage);
+        validateGeoLocation(geoLocation);
 
         this.vehicleId = vehicleId;
         this.brand = brand;
@@ -28,6 +32,7 @@ public abstract class Vehicle {
         this.batteryPercentage = batteryPercentage;
         this.location = location;
         this.status = VehicleStatus.AVAILABLE;
+        this.geoLocation = geoLocation;
     }
 
     public String getVehicleId() {
@@ -79,11 +84,19 @@ public abstract class Vehicle {
         this.location = location;
     }
 
+    public GeoLocation getGeoLocation() {
+        return geoLocation;
+    }
+
+    public void setGeoLocation(GeoLocation geoLocation) {
+        validateGeoLocation(geoLocation);
+        this.geoLocation = geoLocation;
+    }
 
     private static void validateRentalPrice(BigDecimal rentalPricePerHour) {
-        if (rentalPricePerHour == null || rentalPricePerHour.signum() < 0) {
+        if (rentalPricePerHour == null || rentalPricePerHour.signum() <= 0) {
             throw new IllegalArgumentException(
-                    "Rental price must be zero or greater");
+                    "Rental price must be greater than zero");
         }
     }
 
@@ -94,16 +107,26 @@ public abstract class Vehicle {
         }
     }
 
-    @Override
-    public String toString() {
-        return "Vehicle{" +
-                "vehicleId='" + vehicleId + '\'' +
+    private static void validateGeoLocation(GeoLocation geoLocation){
+        if (geoLocation == null) {
+            throw new IllegalArgumentException(
+                    "GeoLocation must not be null");
+        }
+    }
+
+    protected final String describeVehicleFields() {
+        return "vehicleId='" + vehicleId + '\'' +
                 ", brand='" + brand + '\'' +
                 ", model='" + model + '\'' +
                 ", rentalPricePerHour=" + rentalPricePerHour +
                 ", batteryPercentage=" + batteryPercentage +
                 ", location='" + location + '\'' +
-                ", status=" + status +
-                '}';
+                ", status=" + status+
+                ", geoLocation=" + geoLocation;
+    }
+
+    @Override
+    public String toString() {
+        return "Vehicle{" + describeVehicleFields() + '}';
     }
 }
