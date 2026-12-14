@@ -35,9 +35,6 @@ public class VoltRideApplication {
                 1, true
         );
 
-//        System.out.println("scooter1-->>"+scooter1);
-//        System.out.println("scooter2-->>"+scooter2);
-//        System.out.println("bike-->>"+bike);
 
         vehicles.add(scooter1);
         vehicles.add(scooter2);

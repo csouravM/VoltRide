@@ -1,0 +1,42 @@
+package com.voltride.repository;
+
+
+import com.voltride.domain.Vehicle;
+
+import java.util.List;
+import java.util.Optional;
+
+
+public interface VehicleRepository {
+
+    /**
+     * Registers a new vehicle.
+     *
+     * <p>If a vehicle with the same ID is already registered, the repository
+     * must reject the registration and leave the existing vehicle unchanged.
+     *
+     * @param vehicle the vehicle to register
+     */
+    void save(Vehicle vehicle);
+
+    /**
+     * Retrieve a vehicle using its unique ID
+     */
+    Optional<Vehicle> findById(String vehicleId);
+
+    /**
+     * Retrieve all registered vehicles
+     */
+    List<Vehicle> findAll();
+
+    /**
+     * Check whether a vehicle exists
+     */
+    boolean existsById(String vehicleId);
+
+    /**
+     * Return the total number of vehicles
+     */
+    int count();
+
+}
