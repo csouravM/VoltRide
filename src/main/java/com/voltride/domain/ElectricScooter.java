@@ -8,9 +8,9 @@ public class ElectricScooter extends Vehicle {
     private final int maxSpeedKmph;
     private boolean helmetIncluded;
 
-    public ElectricScooter(String vehicleId, String brand, String model, BigDecimal rentalPricePerHour, int batteryPercentage, String location, int storageCapacityLitres, int maxSpeedKmph) {
+    public ElectricScooter(String vehicleId, String brand, String model, BigDecimal rentalPricePerHour, int batteryPercentage, String location, int storageCapacityLitres, int maxSpeedKmph, GeoLocation geoLocation) {
 
-        super(vehicleId, brand, model, rentalPricePerHour, batteryPercentage, location);
+        super(vehicleId, brand, model, rentalPricePerHour, batteryPercentage, location, geoLocation);
 
         validateStorageCapacity(storageCapacityLitres);
         validateMaxSpeedKmph(maxSpeedKmph);

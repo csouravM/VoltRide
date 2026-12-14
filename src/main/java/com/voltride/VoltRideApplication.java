@@ -2,6 +2,7 @@ package com.voltride;
 
 import com.voltride.domain.ElectricBike;
 import com.voltride.domain.ElectricScooter;
+import com.voltride.domain.GeoLocation;
 import com.voltride.domain.Vehicle;
 import com.voltride.repository.VehicleRepository;
 import com.voltride.repository.impl.InMemoryVehicleRepository;
@@ -20,22 +21,25 @@ public class VoltRideApplication {
 
         List<Vehicle> vehicles = new ArrayList<>();
 
+        GeoLocation location1 = new GeoLocation(22.789, 87.19);
+        GeoLocation location2 = new GeoLocation(26.999, 167.419);
+        GeoLocation location3 = new GeoLocation(35.982, 48.75);
         ElectricScooter scooter1 = new ElectricScooter(
                 "SC-001", "Ather", "450X",
                 new BigDecimal("120.00"), 85, "Downtown Hub",
-                22, 90
+                22, 90, location2
         );
 
         ElectricScooter scooter2 = new ElectricScooter(
                 "SC-002", "TVS", "iQube",
                 new BigDecimal("100.00"), 70, "Station Hub",
-                17, 75
+                17, 75, location3
         );
 
         ElectricBike bike = new ElectricBike(
                 "BK-001", "Hero Lectro", "C5",
                 new BigDecimal("60.00"), 95, "Downtown Hub",
-                1, true
+                1, true, location3
         );
 
 

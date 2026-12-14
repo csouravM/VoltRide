@@ -12,9 +12,10 @@ public abstract class Vehicle {
     private int batteryPercentage;
     private String location;
     private VehicleStatus status;
+    private GeoLocation geoLocation;
 
 
-    public Vehicle(String vehicleId, String brand, String model, BigDecimal rentalPricePerHour, int batteryPercentage, String location) {
+    public Vehicle(String vehicleId, String brand, String model, BigDecimal rentalPricePerHour, int batteryPercentage, String location, GeoLocation geoLocation) {
 
         if (vehicleId == null || vehicleId.isBlank()) {
             throw new IllegalArgumentException("Vehicle ID must not be blank");
@@ -22,6 +23,7 @@ public abstract class Vehicle {
 
         validateRentalPrice(rentalPricePerHour);
         validateBatteryPercentage(batteryPercentage);
+        validateGeoLocation(geoLocation);
 
         this.vehicleId = vehicleId;
         this.brand = brand;
@@ -30,6 +32,7 @@ public abstract class Vehicle {
         this.batteryPercentage = batteryPercentage;
         this.location = location;
         this.status = VehicleStatus.AVAILABLE;
+        this.geoLocation = geoLocation;
     }
 
     public String getVehicleId() {
@@ -81,6 +84,14 @@ public abstract class Vehicle {
         this.location = location;
     }
 
+    public GeoLocation getGeoLocation() {
+        return geoLocation;
+    }
+
+    public void setGeoLocation(GeoLocation geoLocation) {
+        validateGeoLocation(geoLocation);
+        this.geoLocation = geoLocation;
+    }
 
     private static void validateRentalPrice(BigDecimal rentalPricePerHour) {
         if (rentalPricePerHour == null || rentalPricePerHour.signum() <= 0) {
@@ -93,6 +104,13 @@ public abstract class Vehicle {
         if (batteryPercentage < 0 || batteryPercentage > 100) {
             throw new IllegalArgumentException(
                     "Battery percentage must be between 0 and 100");
+        }
+    }
+
+    private static void validateGeoLocation(GeoLocation geoLocation){
+        if (geoLocation == null) {
+            throw new IllegalArgumentException(
+                    "GeoLocation must not be null");
         }
     }
 

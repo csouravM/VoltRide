@@ -8,8 +8,8 @@ public class ElectricBike extends Vehicle {
     private final boolean pedalAssist;
     private boolean helmetIncluded;
 
-    public ElectricBike(String vehicleId, String brand, String model, BigDecimal rentalPricePerHour, int batteryPercentage, String location, int numberOfGears, boolean pedalAssist) {
-        super(vehicleId, brand, model, rentalPricePerHour, batteryPercentage, location);
+    public ElectricBike(String vehicleId, String brand, String model, BigDecimal rentalPricePerHour, int batteryPercentage, String location, int numberOfGears, boolean pedalAssist, GeoLocation geoLocation) {
+        super(vehicleId, brand, model, rentalPricePerHour, batteryPercentage, location, geoLocation);
 
         validateNumberOfGears(numberOfGears);
 
