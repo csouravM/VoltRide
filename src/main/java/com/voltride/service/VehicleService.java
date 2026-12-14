@@ -1,8 +1,9 @@
 package com.voltride.service;
 
 import com.voltride.common.SortDirection;
-import com.voltride.domain.Vehicle;
 import com.voltride.common.VehicleStatus;
+import com.voltride.domain.GeoLocation;
+import com.voltride.domain.Vehicle;
 import com.voltride.repository.VehicleRepository;
 
 import java.util.List;
@@ -69,6 +70,18 @@ public class VehicleService {
         return List.copyOf(vehicleRepository.findVehiclesByLocationAndStatusSortedByRate(validatedLocation, VehicleStatus.AVAILABLE, direction));
     }
 
+    public List<Vehicle> findNearbyVehicles(GeoLocation location, double radiusKm) {
+        validateRadius(radiusKm);
+        validateSearchOrigin(location);
+        return vehicleRepository.findVehiclesWithinRadius(location, radiusKm);
+    }
+
+    public List<Vehicle> findNearbyAvailableVehicles(GeoLocation location, double radiusKm) {
+        validateRadius(radiusKm);
+        validateSearchOrigin(location);
+        return vehicleRepository.findVehiclesByStatusWithinRadius(VehicleStatus.AVAILABLE, location, radiusKm);
+    }
+
     private static void validateVehicleStatus(VehicleStatus status) {
         if (status == null) {
             throw new IllegalArgumentException("Vehicle Status must not be null");
@@ -80,6 +93,18 @@ public class VehicleService {
             throw new IllegalArgumentException("Vehicle location must not be null or blank");
         }
         return location.strip();
+    }
+
+    private static void validateRadius(double radiusKm) {
+        if (!Double.isFinite(radiusKm) || radiusKm <= 0.0) {
+            throw new IllegalArgumentException("Please input a valid radius value");
+        }
+    }
+
+    private static void validateSearchOrigin(GeoLocation location) {
+        if (location == null) {
+            throw new IllegalArgumentException("Search origin must not be null");
+        }
     }
 
 

@@ -2,9 +2,11 @@ package com.voltride.repository.impl;
 
 import com.voltride.common.SortDirection;
 import com.voltride.common.VehicleStatus;
+import com.voltride.domain.GeoLocation;
 import com.voltride.domain.Vehicle;
 import com.voltride.exception.DuplicateVehicleIdException;
 import com.voltride.repository.VehicleRepository;
+import com.voltride.util.DistanceCalculator;
 
 import java.util.*;
 
@@ -98,6 +100,16 @@ public class InMemoryVehicleRepository implements VehicleRepository {
                 filter(vehicle -> vehicle.getStatus() == status)
                 .sorted(getRentalPriceComparator(direction))
                 .toList();
+    }
+
+    @Override
+    public List<Vehicle> findVehiclesWithinRadius(GeoLocation location, double radiusKm) {
+        return findAll().stream().filter(v -> DistanceCalculator.calculateDistance(location, v.getGeoLocation()) <= radiusKm).toList();
+    }
+
+    @Override
+    public List<Vehicle> findVehiclesByStatusWithinRadius(VehicleStatus status, GeoLocation location, double radiusKm) {
+        return findVehiclesByStatus(status).stream().filter(v -> DistanceCalculator.calculateDistance(location, v.getGeoLocation()) <= radiusKm).toList();
     }
 
     private Comparator<Vehicle> getRentalPriceComparator(SortDirection direction) {
