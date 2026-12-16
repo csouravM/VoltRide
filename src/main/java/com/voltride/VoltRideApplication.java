@@ -1,10 +1,14 @@
 package com.voltride;
 
 import com.voltride.common.PricingPlan;
+import com.voltride.demo.ConcurrentBookingDemo;
 import com.voltride.domain.*;
 import com.voltride.exception.VehicleNotFoundException;
+import com.voltride.repository.BookingRepository;
 import com.voltride.repository.VehicleRepository;
+import com.voltride.repository.impl.InMemoryBookingRepository;
 import com.voltride.repository.impl.InMemoryVehicleRepository;
+import com.voltride.service.BookingService;
 import com.voltride.service.RentalQuoteService;
 import com.voltride.service.VehicleService;
 
@@ -54,11 +58,11 @@ public class VoltRideApplication {
 
         // Step 2: Initialize repository and services
 
-        VehicleRepository repo = new InMemoryVehicleRepository();
+        VehicleRepository vehicleRepository = new InMemoryVehicleRepository();
 
-        VehicleService service = new VehicleService(repo);
+        VehicleService service = new VehicleService(vehicleRepository);
 
-        RentalQuoteService rentalQuoteService = new RentalQuoteService(repo);
+        RentalQuoteService rentalQuoteService = new RentalQuoteService(vehicleRepository);
 
         // Step 3: Register all vehicles
 
@@ -141,6 +145,24 @@ public class VoltRideApplication {
                 startTime,
                 startTime.plusHours(2),
                 null
+        );
+
+        BookingRepository bookingRepository =
+                new InMemoryBookingRepository();
+
+        BookingService bookingService =
+                new BookingService(
+                        bookingRepository,
+                        vehicleRepository
+                );
+
+        System.out.println(
+                "\n========== SAFE BOOKING DEMONSTRATION =========="
+        );
+
+        ConcurrentBookingDemo.run(
+                bookingService,
+                bookingRepository
         );
 
         System.out.println("\n========================================");
