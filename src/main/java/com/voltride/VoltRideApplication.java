@@ -1,6 +1,7 @@
 package com.voltride;
 
 import com.voltride.common.PricingPlan;
+import com.voltride.demo.BookingLoadTestDemo;
 import com.voltride.demo.ConcurrentBookingDemo;
 import com.voltride.domain.*;
 import com.voltride.exception.VehicleNotFoundException;
@@ -164,6 +165,9 @@ public class VoltRideApplication {
                 bookingService,
                 bookingRepository
         );
+
+        // VR-005 - Concurrent Booking Load Test
+        BookingLoadTestDemo.run(vehicleRepository);
 
         System.out.println("\n========================================");
         System.out.println("       VoltRide Demonstration Ended");
